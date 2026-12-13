@@ -6,7 +6,7 @@
   left: 1rem;
   top: -100px;
   z-index: 50;
-  padding: 0.6rem 1rem;
+  padding: 0.75rem 1rem;
   border-radius: 8px;
   background: var(--stabilo);
   color: var(--stabilo-teks);
@@ -40,6 +40,8 @@
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+  min-height: 44px;
+  align-items: center;
   text-decoration: none;
 }
 
@@ -71,7 +73,10 @@
 
 .nav a {
   display: block;
-  padding: 0.5rem 0.7rem;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.7rem;
   border-radius: 6px;
   color: var(--pensil);
   font-weight: 500;
@@ -149,7 +154,7 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--garis);
+  border: 1px solid var(--garis-kontrol);
   border-radius: 8px;
   background: var(--kertas);
   color: var(--tinta);
@@ -209,6 +214,9 @@
 
 .ringkasan__pemilik {
   margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
   color: var(--pensil);
 }
 
@@ -773,7 +781,7 @@
 .pilih select {
   width: 100%;
   min-height: 44px;
-  border: 1px solid var(--garis);
+  border: 1px solid var(--garis-kontrol);
   border-radius: 8px;
   background: var(--kertas);
   color: var(--tinta);
@@ -824,7 +832,7 @@
   gap: 0.5rem;
   min-height: 40px;
   padding: 0 0.9rem;
-  border: 1px solid var(--garis);
+  border: 1px solid var(--garis-kontrol);
   border-radius: 999px;
   background: transparent;
   color: var(--pensil);
@@ -1077,7 +1085,7 @@
 .detail__halaman input {
   min-height: 44px;
   padding: 0 0.75rem;
-  border: 1px solid var(--garis);
+  border: 1px solid var(--garis-kontrol);
   border-radius: 8px;
   background: var(--halaman);
 }
@@ -1117,7 +1125,7 @@
   width: 100%;
   min-height: 44px;
   padding: 0.55rem 0.75rem;
-  border: 1px solid var(--garis);
+  border: 1px solid var(--garis-kontrol);
   border-radius: 8px;
   background: var(--halaman);
   font-weight: 400;
@@ -1280,6 +1288,8 @@
 
 .footer__tautan a {
   color: var(--tinta);
+  display: inline-block;
+  padding-block: 0.6rem;
   font-weight: 600;
   text-decoration-color: var(--stabilo);
   text-decoration-thickness: 3px;
@@ -1302,8 +1312,9 @@
   font-weight: 600;
 }
 
-.footer__bawah {
-  margin-top: 2rem;
+.footer .footer__bawah {
+  max-width: none;
+  margin: 2rem auto 0;
   padding-top: 1rem;
   border-top: 1px solid var(--garis);
   color: var(--pensil);
@@ -1339,7 +1350,7 @@
   }
 
   .nav a {
-    padding: 0.6rem 0.7rem;
+    padding-inline: 0.7rem;
   }
 
   .header__sembunyi-hp {

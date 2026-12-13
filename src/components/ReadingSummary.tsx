@@ -28,9 +28,9 @@ function ReadingSummary({
 
   return (
     <section className="ringkasan wadah" aria-label="Ringkasan bacaan">
-      <p className="ringkasan__pemilik">
-        Rak milik <strong>{nama}</strong>, NIM {nim}
-      </p>
+      <h1 className="ringkasan__pemilik">
+        Rak baca milik <strong>{nama}</strong>, NIM {nim}
+      </h1>
 
       <div className="ringkasan__baris">
         <div className="target">

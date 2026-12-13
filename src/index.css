@@ -10,6 +10,8 @@
   --tinta: #1d2145;
   --pensil: #5b6082;
   --garis: #d8dceb;
+  /* Tepi kontrol (input, chip, tombol ikon): minimal 3:1 terhadap latar. */
+  --garis-kontrol: #858aaa;
   --stabilo: #ffe14d;
   --stabilo-teks: #1d2145;
   --merah: #c8323f;
@@ -29,6 +31,7 @@
   --tinta: #e9eaf5;
   --pensil: #a3a7c7;
   --garis: #333962;
+  --garis-kontrol: #6a70a6;
   --merah: #ff8a8f;
   --papan: #0b0d1f;
   --bayang-sampul: 0 1px 1px rgb(0 0 0 / 0.4), 0 8px 16px -6px rgb(0 0 0 / 0.7);

@@ -119,11 +119,9 @@ function FilterBar({
         ))}
       </div>
 
-      {adaFilter && (
+      {adaFilter && jumlahTampil > 0 && (
         <p className="alat__hasil" aria-live="polite">
-          <span>
-            {jumlahTampil === 0 ? 'Tidak ada buku yang cocok' : `${jumlahTampil} buku cocok`}
-          </span>
+          <span>{jumlahTampil} buku cocok</span>
           <button type="button" className="tautan" onClick={onReset}>
             Hapus filter
           </button>
