@@ -37,9 +37,35 @@ const TAHUN_INI = new Date().getFullYear()
 const TEMA_SISTEM: Tema = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'gelap' : 'terang'
 
 interface IsiToast {
+  id: number
   pesan: string
-  /** Isi rak sebelum aksi, untuk tombol Urungkan. */
-  sebelum?: Buku[]
+  /** Buku sebelum diubah atau dihapus, beserta posisinya, untuk tombol Urungkan. */
+  sebelum?: { buku: Buku; indeks: number }
+}
+
+let nomorToast = 0
+
+/**
+ * Data awal rak. Versi sebelumnya menyimpan buku di kunci 'rak-baca:buku'.
+ * Buku tambahan pengguna dari versi itu tetap dibawa; buku contoh diganti
+ * dengan versi baru yang sudah memiliki ISBN dan jumlah halaman.
+ */
+function dataAwal(): Buku[] {
+  try {
+    const lama = localStorage.getItem('rak-baca:buku')
+    if (!lama) return bukuAwal
+    const daftarLama = JSON.parse(lama) as Buku[]
+    const contohBaru = new Map(bukuAwal.map((b) => [b.id, b]))
+    return daftarLama.map((b) => {
+      const contoh = contohBaru.get(b.id)
+      if (!contoh) return b
+      const selesaiPada = b.status === 'selesai' ? contoh.selesaiPada : undefined
+      const halamanDibaca = b.status === 'dibaca' ? (contoh.halamanDibaca ?? 0) : contoh.halamanDibaca
+      return { ...contoh, status: b.status, rating: b.rating, selesaiPada, halamanDibaca }
+    })
+  } catch {
+    return bukuAwal
+  }
 }
 
 function urutkan(daftar: Buku[], urutan: Urutan): Buku[] {
@@ -52,7 +78,7 @@ function urutkan(daftar: Buku[], urutan: Urutan): Buku[] {
 
 function App() {
   // State yang disimpan di localStorage.
-  const [daftarBuku, setDaftarBuku] = useLocalStorage<Buku[]>('rak-baca:buku-v2', bukuAwal)
+  const [daftarBuku, setDaftarBuku] = useLocalStorage<Buku[]>('rak-baca:buku-v2', dataAwal)
   const [target, setTarget] = useLocalStorage<number>('rak-baca:target', TARGET_AWAL)
   const [tema, setTema] = useLocalStorage<Tema>('rak-baca:tema', TEMA_SISTEM)
   const [tampilan, setTampilan] = useLocalStorage<Tampilan>('rak-baca:tampilan', 'grid')
@@ -73,26 +99,37 @@ function App() {
 
   const tutupToast = useCallback(() => setToast(null), [])
 
+  function tampilkanToast(pesan: string, sebelum?: IsiToast['sebelum']) {
+    nomorToast += 1
+    setToast({ id: nomorToast, pesan, sebelum })
+  }
+
+  /** Mengambil buku beserta posisinya, untuk disimpan sebelum diubah. */
+  function cadangan(id: string) {
+    const indeks = daftarBuku.findIndex((b) => b.id === id)
+    return indeks === -1 ? undefined : { buku: daftarBuku[indeks], indeks }
+  }
+
   function tambahBuku(data: DataBukuBaru) {
     const bukuBaru: Buku = { ...data, id: crypto.randomUUID(), ditambahkan: new Date().toISOString() }
     setDaftarBuku((lama) => [bukuBaru, ...lama])
     setFormTerbuka(false)
     setIdDisorot(bukuBaru.id)
-    setToast({ pesan: `${bukuBaru.judul} masuk ke rak ${LABEL_STATUS[bukuBaru.status]}` })
+    tampilkanToast(`${bukuBaru.judul} masuk ke rak ${LABEL_STATUS[bukuBaru.status]}`)
   }
 
   function hapusBuku(id: string) {
-    const buku = daftarBuku.find((b) => b.id === id)
-    if (!buku) return
-    setToast({ pesan: `${buku.judul} dihapus dari rak`, sebelum: daftarBuku })
+    const sebelum = cadangan(id)
+    if (!sebelum) return
+    tampilkanToast(`${sebelum.buku.judul} dihapus dari rak`, sebelum)
     setDaftarBuku((lama) => lama.filter((b) => b.id !== id))
     setIdDetail(null)
   }
 
   function ubahStatus(id: string, status: StatusBaca) {
-    const buku = daftarBuku.find((b) => b.id === id)
-    if (!buku || buku.status === status) return
-    setToast({ pesan: `${buku.judul} dipindah ke ${LABEL_STATUS[status]}`, sebelum: daftarBuku })
+    const sebelum = cadangan(id)
+    if (!sebelum || sebelum.buku.status === status) return
+    tampilkanToast(`${sebelum.buku.judul} dipindah ke ${LABEL_STATUS[status]}`, sebelum)
     setIdDisorot(id)
     setDaftarBuku((lama) =>
       lama.map((b) => {
@@ -110,9 +147,26 @@ function App() {
     setDaftarBuku((lama) => lama.map((b) => (b.id === id ? { ...b, ...perubahan } : b)))
   }
 
+  /** Mengembalikan hanya buku yang terakhir diubah, tanpa menyentuh perubahan lain. */
   function urungkan() {
-    if (toast?.sebelum) setDaftarBuku(toast.sebelum)
+    const sebelum = toast?.sebelum
+    if (sebelum) {
+      setDaftarBuku((lama) =>
+        lama.some((b) => b.id === sebelum.buku.id)
+          ? lama.map((b) => (b.id === sebelum.buku.id ? sebelum.buku : b))
+          : lama.toSpliced(sebelum.indeks, 0, sebelum.buku),
+      )
+    }
     setToast(null)
+  }
+
+  /** Mengisi jumlah halaman; halaman terbaca tidak boleh melebihinya. */
+  function ubahJumlahHalaman(id: string, halaman: number) {
+    setDaftarBuku((lama) =>
+      lama.map((b) =>
+        b.id === id ? { ...b, halaman, halamanDibaca: Math.min(b.halamanDibaca ?? 0, halaman) } : b,
+      ),
+    )
   }
 
   function resetFilter() {
@@ -276,7 +330,7 @@ function App() {
             onUbahStatus={ubahStatus}
             onUbahRating={(id, rating) => ubahBuku(id, { rating })}
             onUbahHalaman={(id, halaman) => ubahBuku(id, { halamanDibaca: halaman })}
-            onUbahJumlahHalaman={(id, halaman) => ubahBuku(id, { halaman })}
+            onUbahJumlahHalaman={ubahJumlahHalaman}
             onHapus={hapusBuku}
           />
         )}
@@ -284,7 +338,7 @@ function App() {
 
       {toast && (
         <Toast
-          key={toast.pesan + String(Boolean(toast.sebelum))}
+          key={toast.id}
           pesan={toast.pesan}
           onUrungkan={toast.sebelum ? urungkan : undefined}
           onTutup={tutupToast}
