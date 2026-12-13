@@ -4,6 +4,12 @@ export type StatusBaca = 'ingin' | 'dibaca' | 'selesai'
 /** Genre yang tersedia di rak. */
 export type Genre = 'Fiksi' | 'Nonfiksi' | 'Pengembangan Diri' | 'Teknologi'
 
+/** Cara menampilkan rak: sampul berdiri atau daftar baris. */
+export type Tampilan = 'grid' | 'daftar'
+
+/** Tema warna aplikasi. */
+export type Tema = 'terang' | 'gelap'
+
 /** Pilihan urutan daftar buku. */
 export type Urutan = 'terbaru' | 'judul' | 'rating'
 
@@ -20,6 +26,14 @@ export interface Buku {
   /** 0 berarti belum diberi rating; 1–5 bintang. */
   rating: number
   sinopsis: string
+  /** ISBN-10 atau ISBN-13 tanpa tanda hubung; dipakai untuk mengambil sampul. */
+  isbn?: string
+  /** Jumlah halaman buku, jika diketahui. */
+  halaman?: number
+  /** Halaman terakhir yang dibaca (untuk buku berstatus "dibaca"). */
+  halamanDibaca?: number
+  /** Waktu buku ditandai selesai (ISO 8601). */
+  selesaiPada?: string
   /** Waktu buku dimasukkan ke rak (ISO 8601). */
   ditambahkan: string
 }

@@ -1,23 +1,19 @@
-import { useState } from 'react'
-import type { MenuItem } from '../types'
+import type { MenuItem, Tema } from '../types'
+import Ikon from './Ikon'
 
 interface HeaderProps {
-  nama: string
-  nim: string
   menu: MenuItem[]
+  tema: Tema
+  onGantiTema: () => void
+  onTambahBuku: () => void
 }
 
-/** Bilah atas: logo, navigasi, dan identitas mahasiswa. */
-function Header({ nama, nim, menu }: HeaderProps) {
-  // State lokal: apakah menu sedang terbuka di layar kecil.
-  const [menuTerbuka, setMenuTerbuka] = useState(false)
-
-  const tutupMenu = () => setMenuTerbuka(false)
-
+/** Bilah atas yang ringkas: nama aplikasi, navigasi, mode gelap, dan tombol tambah buku. */
+function Header({ menu, tema, onGantiTema, onTambahBuku }: HeaderProps) {
   return (
     <header className="header">
       <div className="header__inner wadah">
-        <a href="#beranda" className="brand" onClick={tutupMenu}>
+        <a href="#beranda" className="brand">
           <span className="brand__logo" aria-hidden="true">
             <span />
             <span />
@@ -26,36 +22,32 @@ function Header({ nama, nim, menu }: HeaderProps) {
           Rak Baca
         </a>
 
-        <button
-          type="button"
-          className="header__toggle"
-          aria-expanded={menuTerbuka}
-          aria-controls="menu-utama"
-          onClick={() => setMenuTerbuka((terbuka) => !terbuka)}
-        >
-          <span className="header__toggle-ikon" aria-hidden="true" />
-          <span className="sr-only">{menuTerbuka ? 'Tutup menu' : 'Buka menu'}</span>
-        </button>
-
-        <nav
-          id="menu-utama"
-          className={menuTerbuka ? 'nav nav--terbuka' : 'nav'}
-          aria-label="Navigasi utama"
-        >
+        <nav className="nav" aria-label="Navigasi utama">
           <ul>
             {menu.map((item) => (
               <li key={item.href}>
-                <a href={item.href} onClick={tutupMenu}>
-                  {item.label}
-                </a>
+                <a href={item.href}>{item.label}</a>
               </li>
             ))}
           </ul>
-          <p className="identitas">
-            <strong>{nama}</strong>
-            <span>NIM {nim}</span>
-          </p>
         </nav>
+
+        <div className="header__aksi">
+          <button
+            type="button"
+            className="tombol-ikon"
+            onClick={onGantiTema}
+            aria-label={tema === 'gelap' ? 'Pakai mode terang' : 'Pakai mode gelap'}
+          >
+            <Ikon nama={tema === 'gelap' ? 'matahari' : 'bulan'} />
+          </button>
+          <button type="button" className="tombol" aria-label="Tambah buku" onClick={onTambahBuku}>
+            <Ikon nama="tambah" ukuran={18} />
+            <span>
+              Tambah <span className="header__sembunyi-hp">buku</span>
+            </span>
+          </button>
+        </div>
       </div>
     </header>
   )

@@ -14,6 +14,8 @@ interface IsianForm {
   genre: Genre
   tahun: string
   status: StatusBaca
+  isbn: string
+  halaman: string
   sinopsis: string
 }
 
@@ -25,6 +27,8 @@ const ISIAN_KOSONG: IsianForm = {
   genre: 'Fiksi',
   tahun: '',
   status: 'ingin',
+  isbn: '',
+  halaman: '',
   sinopsis: '',
 }
 
@@ -45,6 +49,8 @@ function BookForm({ daftarGenre, onSimpan, onBatal }: BookFormProps) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const tahun = Number(isian.tahun)
+    const isbn = isian.isbn.replace(/[\s-]/g, '').toUpperCase()
+    const halaman = Number(isian.halaman)
 
     if (!isian.judul.trim() || !isian.penulis.trim()) {
       setGalat('Judul dan penulis wajib diisi.')
@@ -52,6 +58,14 @@ function BookForm({ daftarGenre, onSimpan, onBatal }: BookFormProps) {
     }
     if (!Number.isInteger(tahun) || tahun < 1000 || tahun > tahunIni) {
       setGalat(`Tahun terbit harus angka antara 1000 dan ${tahunIni}.`)
+      return
+    }
+    if (isbn && !/^(\d{9}[\dX]|\d{13})$/.test(isbn)) {
+      setGalat('ISBN harus 10 atau 13 digit. Tanda hubung boleh ditulis.')
+      return
+    }
+    if (isian.halaman && (!Number.isInteger(halaman) || halaman < 1)) {
+      setGalat('Jumlah halaman harus angka bulat lebih dari 0.')
       return
     }
 
@@ -63,6 +77,10 @@ function BookForm({ daftarGenre, onSimpan, onBatal }: BookFormProps) {
       status: isian.status,
       rating: 0,
       sinopsis: isian.sinopsis.trim(),
+      isbn: isbn || undefined,
+      halaman: isian.halaman ? halaman : undefined,
+      halamanDibaca: isian.status === 'dibaca' ? 0 : undefined,
+      selesaiPada: isian.status === 'selesai' ? new Date().toISOString() : undefined,
     })
     setIsian(ISIAN_KOSONG)
   }
@@ -76,7 +94,7 @@ function BookForm({ daftarGenre, onSimpan, onBatal }: BookFormProps) {
             name="judul"
             value={isian.judul}
             onChange={handleChange}
-            placeholder="mis. Ronggeng Dukuh Paruk"
+            placeholder="Contoh: Ronggeng Dukuh Paruk"
             autoFocus
           />
         </label>
@@ -120,6 +138,34 @@ function BookForm({ daftarGenre, onSimpan, onBatal }: BookFormProps) {
               </option>
             ))}
           </select>
+        </label>
+
+        <label className="field">
+          <span>
+            ISBN <small>(opsional, untuk sampul)</small>
+          </span>
+          <input
+            name="isbn"
+            value={isian.isbn}
+            onChange={handleChange}
+            inputMode="numeric"
+            autoComplete="off"
+            placeholder="978-602-…"
+          />
+        </label>
+
+        <label className="field">
+          <span>
+            Jumlah halaman <small>(opsional)</small>
+          </span>
+          <input
+            name="halaman"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            value={isian.halaman}
+            onChange={handleChange}
+          />
         </label>
 
         <label className="field field--lebar">
