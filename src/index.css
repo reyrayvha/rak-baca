@@ -1,2 +1,95 @@
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; }
+:root {
+  --kertas: #f6efe3;
+  --kertas-tua: #ede3d1;
+  --kartu: #fffcf6;
+  --tinta: #22302a;
+  --tinta-lembut: #5b6660;
+  --garis: #ddd0ba;
+  --hijau: #2f4a3a;
+  --hijau-muda: #e3ece4;
+  --kuning: #d39a45;
+  --kuning-muda: #f8ead0;
+  --merah: #c8553d;
+  --merah-muda: #f7e1da;
+  --biru: #3d6c8c;
+  --biru-muda: #e0eaf1;
+  --bayangan: 0 1px 2px rgb(34 48 42 / 0.06), 0 6px 18px rgb(34 48 42 / 0.06);
+  --radius: 14px;
+  --font-judul: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-teks: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background: var(--kertas);
+  color: var(--tinta);
+  font-family: var(--font-teks);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-judul);
+  line-height: 1.2;
+  margin: 0;
+}
+
+a {
+  color: var(--hijau);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--kuning);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wadah {
+  width: min(1120px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
