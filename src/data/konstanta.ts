@@ -17,7 +17,7 @@ export const LABEL_STATUS_SINGKAT: Record<StatusBaca, string> = {
 }
 
 export const LABEL_URUTAN: Record<Urutan, string> = {
-  terbaru: 'Terakhir ditambahkan',
+  terbaru: 'Terbaru',
   judul: 'Judul A–Z',
   rating: 'Rating tertinggi',
 }

@@ -41,7 +41,7 @@ function Header({ menu, tema, onGantiTema, onTambahBuku }: HeaderProps) {
           >
             <Ikon nama={tema === 'gelap' ? 'matahari' : 'bulan'} />
           </button>
-          <button type="button" className="tombol" onClick={onTambahBuku}>
+          <button type="button" className="tombol" aria-label="Tambah buku" onClick={onTambahBuku}>
             <Ikon nama="tambah" ukuran={18} />
             <span>
               Tambah <span className="header__sembunyi-hp">buku</span>

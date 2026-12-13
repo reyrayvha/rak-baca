@@ -58,7 +58,7 @@ function ReadingProgress({ halamanDibaca, halaman, judulBuku, onUbah }: ReadingP
             className="tombol-ikon"
             onClick={() => geser(-LANGKAH_HALAMAN)}
             disabled={halamanDibaca <= 0}
-            aria-label={`Kurangi ${LANGKAH_HALAMAN} halaman`}
+            aria-label={`Kurangi ${LANGKAH_HALAMAN} halaman ${judulBuku}`}
           >
             <Ikon nama="kurang" />
           </button>
@@ -67,7 +67,7 @@ function ReadingProgress({ halamanDibaca, halaman, judulBuku, onUbah }: ReadingP
             className="tombol-ikon"
             onClick={() => geser(LANGKAH_HALAMAN)}
             disabled={halaman !== undefined && halamanDibaca >= halaman}
-            aria-label={`Tambah ${LANGKAH_HALAMAN} halaman`}
+            aria-label={`Tambah ${LANGKAH_HALAMAN} halaman ${judulBuku}`}
           >
             <Ikon nama="tambah" />
           </button>

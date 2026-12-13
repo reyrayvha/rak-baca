@@ -1436,6 +1436,16 @@
     padding: 0.55rem 0.25rem 0;
   }
 
+  .alat__pilihan {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .alat__pilihan .tampilan {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+
   /* Di HP, aksi buku cukup lewat sampul yang membuka panel detail. */
   .buku__keterangan .menu {
     display: none;
