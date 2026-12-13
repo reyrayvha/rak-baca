@@ -7,10 +7,13 @@ interface BookCoverProps {
   ukuran?: 'kecil' | 'sedang' | 'besar'
 }
 
-/** URL sampul dari Open Library Covers API. `default=false` membuat API membalas 404 jika tidak ada. */
-function urlSampul(isbn: string, ukuran: BookCoverProps['ukuran']): string {
-  const kode = ukuran === 'besar' ? 'L' : 'M'
-  return `https://covers.openlibrary.org/b/isbn/${isbn}-${kode}.jpg?default=false`
+/**
+ * URL sampul dari Open Library Covers API. `default=false` membuat API membalas 404 jika tidak ada.
+ * Semua ukuran memakai versi M: versi L jauh lebih lambat, sedangkan M sudah tersimpan
+ * di cache browser dari kartu buku sehingga panel detail langsung menampilkan sampul.
+ */
+function urlSampul(isbn: string): string {
+  return `https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg?default=false`
 }
 
 /**
@@ -28,7 +31,7 @@ function BookCover({ buku, ukuran = 'sedang' }: BookCoverProps) {
     return (
       <img
         className={`sampul sampul--${ukuran}`}
-        src={urlSampul(isbn, ukuran)}
+        src={urlSampul(isbn)}
         alt={`Sampul ${buku.judul}`}
         loading="lazy"
         decoding="async"
