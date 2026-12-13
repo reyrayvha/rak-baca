@@ -8,6 +8,7 @@ import StatCard from './components/StatCard'
 import { bukuAwal } from './data/bukuAwal'
 import { DAFTAR_GENRE } from './data/konstanta'
 import { mahasiswa } from './data/profil'
+import { useLocalStorage } from './hooks/useLocalStorage'
 import type { Buku, DataBukuBaru, FilterStatus, Genre, MenuItem, StatusBaca, Urutan } from './types'
 
 const MENU: MenuItem[] = [
@@ -17,8 +18,8 @@ const MENU: MenuItem[] = [
 ]
 
 function App() {
-  // State utama: daftar buku.
-  const [daftarBuku, setDaftarBuku] = useState<Buku[]>(bukuAwal)
+  // State utama: daftar buku (disimpan di localStorage).
+  const [daftarBuku, setDaftarBuku] = useLocalStorage<Buku[]>('rak-baca:buku', bukuAwal)
 
   // State tampilan: form tambah, pencarian, filter, dan urutan.
   const [formTerbuka, setFormTerbuka] = useState(false)
