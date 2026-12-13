@@ -92,7 +92,9 @@ function FilterBar({
       </div>
 
       <p className="filter__ringkasan" aria-live="polite">
-        Menampilkan <strong>{jumlahTampil}</strong> dari {jumlahPerStatus.semua} buku
+        <span>
+          Menampilkan <strong>{jumlahTampil}</strong> dari {jumlahPerStatus.semua} buku
+        </span>
         {adaFilter && (
           <button type="button" className="tombol-teks" onClick={onReset}>
             Hapus filter

@@ -837,6 +837,10 @@
     font-size: 1.8rem;
   }
 
+  .pembuka__oleh {
+    border-radius: 12px;
+  }
+
   .rak__kepala h2 {
     font-size: 1.45rem;
   }
