@@ -658,6 +658,26 @@
   text-align: left;
 }
 
+.sampul--cadangan {
+  position: relative;
+}
+
+/* Sampul asli menutupi sampul cadangan setelah selesai dimuat. */
+.sampul__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.sampul__foto--termuat {
+  opacity: 1;
+}
+
 .sampul__judul {
   display: -webkit-box;
   overflow: hidden;

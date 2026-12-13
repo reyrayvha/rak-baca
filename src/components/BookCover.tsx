@@ -17,34 +17,40 @@ function urlSampul(isbn: string): string {
 }
 
 /**
- * Sampul buku. Menampilkan sampul asli berdasarkan ISBN; jika ISBN kosong
- * atau sampul gagal dimuat, menampilkan sampul cadangan berisi judul dan
- * penulis di atas warna genre.
+ * Sampul buku. Menampilkan sampul asli berdasarkan ISBN; selama dimuat, atau
+ * jika ISBN kosong dan sampul gagal dimuat, yang tampil adalah sampul cadangan
+ * berisi judul dan penulis di atas warna genre.
  */
 function BookCover({ buku, ukuran = 'sedang' }: BookCoverProps) {
-  // Menyimpan ISBN yang gagal dimuat, agar ISBN baru dicoba lagi.
+  // Menyimpan ISBN yang gagal dan yang sudah selesai dimuat, agar ISBN baru dicoba lagi.
   const [isbnGagal, setIsbnGagal] = useState<string | null>(null)
+  const [isbnTermuat, setIsbnTermuat] = useState<string | null>(null)
   const pakaiAsli = Boolean(buku.isbn) && isbnGagal !== buku.isbn
-
-  if (pakaiAsli && buku.isbn) {
-    const isbn = buku.isbn
-    return (
-      <img
-        className={`sampul sampul--${ukuran}`}
-        src={urlSampul(isbn)}
-        alt={`Sampul ${buku.judul}`}
-        loading="lazy"
-        decoding="async"
-        onError={() => setIsbnGagal(isbn)}
-      />
-    )
-  }
-
   const gaya = { '--warna-sampul': WARNA_GENRE[buku.genre] } as CSSProperties
+
+  // Sampul cadangan selalu digambar lebih dulu, sehingga rak tidak tampak kosong
+  // selama sampul asli masih dimuat. Sampul asli lalu muncul menutupinya.
   return (
-    <div className={`sampul sampul--${ukuran} sampul--cadangan`} style={gaya} role="img" aria-label={`Sampul ${buku.judul}`}>
+    <div
+      className={`sampul sampul--${ukuran} sampul--cadangan`}
+      style={gaya}
+      role="img"
+      aria-label={`Sampul ${buku.judul}`}
+    >
       <span className="sampul__judul">{buku.judul}</span>
       <span className="sampul__penulis">{buku.penulis}</span>
+      {pakaiAsli && buku.isbn && (
+        <img
+          key={buku.isbn}
+          className={isbnTermuat === buku.isbn ? 'sampul__foto sampul__foto--termuat' : 'sampul__foto'}
+          src={urlSampul(buku.isbn)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setIsbnTermuat(buku.isbn ?? null)}
+          onError={() => setIsbnGagal(buku.isbn ?? null)}
+        />
+      )}
     </div>
   )
 }
