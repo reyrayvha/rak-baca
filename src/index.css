@@ -1,24 +1,39 @@
+/*
+  Rak Baca: "stabilo di halaman buku".
+  Halaman putih kebiruan, tinta biru-hitam, dan satu aksen kuning stabilo
+  yang hanya dipakai untuk hal yang sedang aktif atau berjalan.
+*/
 :root {
-  --kertas: #f6efe3;
-  --kertas-tua: #ede3d1;
-  --kartu: #fffcf6;
-  --tinta: #22302a;
-  --tinta-lembut: #5b6660;
-  --garis: #ddd0ba;
-  --hijau: #2f4a3a;
-  --hijau-muda: #e3ece4;
-  --kuning: #d39a45;
-  --kuning-muda: #f8ead0;
-  --merah: #c8553d;
-  --merah-muda: #f7e1da;
-  --biru: #3d6c8c;
-  --biru-muda: #e0eaf1;
-  --bayangan: 0 1px 2px rgb(34 48 42 / 0.06), 0 6px 18px rgb(34 48 42 / 0.06);
-  --radius: 14px;
-  --font-judul: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-teks: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --halaman: #f5f7fb;
+  --kertas: #ffffff;
+  --kertas-2: #eceff6;
+  --tinta: #1d2145;
+  --pensil: #5b6082;
+  --garis: #d8dceb;
+  --stabilo: #ffe14d;
+  --stabilo-teks: #1d2145;
+  --merah: #c8323f;
+  --papan: #1d2145;
+  --bayang-sampul: 0 1px 1px rgb(29 33 69 / 0.18), 0 6px 14px -6px rgb(29 33 69 / 0.45);
+  --font-ui: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-buku: 'Literata', Georgia, 'Times New Roman', serif;
+  --lebar: 1180px;
 
   color-scheme: light;
+}
+
+:root[data-tema='gelap'] {
+  --halaman: #14172e;
+  --kertas: #1c2040;
+  --kertas-2: #262b52;
+  --tinta: #e9eaf5;
+  --pensil: #a3a7c7;
+  --garis: #333962;
+  --merah: #ff8a8f;
+  --papan: #0b0d1f;
+  --bayang-sampul: 0 1px 1px rgb(0 0 0 / 0.4), 0 8px 16px -6px rgb(0 0 0 / 0.7);
+
+  color-scheme: dark;
 }
 
 *,
@@ -29,29 +44,29 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 76px;
 }
 
 body {
   margin: 0;
-  background: var(--kertas);
+  background: var(--halaman);
   color: var(--tinta);
-  font-family: var(--font-teks);
-  font-size: 16px;
-  line-height: 1.6;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-judul);
-  line-height: 1.2;
   margin: 0;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 a {
-  color: var(--hijau);
+  color: inherit;
 }
 
 button,
@@ -66,9 +81,15 @@ button {
   cursor: pointer;
 }
 
+img {
+  display: block;
+  max-width: 100%;
+}
+
 :focus-visible {
-  outline: 3px solid var(--kuning);
+  outline: 3px solid var(--tinta);
   outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--stabilo);
 }
 
 .sr-only {
@@ -84,12 +105,20 @@ button {
 }
 
 .wadah {
-  width: min(1120px, 100% - 2.5rem);
+  width: min(var(--lebar), 100% - 2.5rem);
   margin-inline: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
