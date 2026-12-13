@@ -161,7 +161,7 @@ Semua komponen ada di [`src/components/`](src/components), satu komponen per fil
 | [`ReadingProgress`](src/components/ReadingProgress.tsx) | Garis progres halaman dengan tombol −10 / +10 | `halamanDibaca`, `halaman?`, `judulBuku`, `onUbah?` | – |
 | [`BookList`](src/components/BookList.tsx) | Me-render `BookCard` dengan `map()` dalam papan rak atau daftar | `daftarBuku`, `tampilan`, fungsi aksi | – |
 | [`BookCard`](src/components/BookCard.tsx) | Satu buku di rak (versi sampul atau baris daftar) | `buku`, `tampilan`, `onBuka`, `onUbahStatus`, `onHapus` | – |
-| [`BookCover`](src/components/BookCover.tsx) | Sampul dari Open Library; jika tidak ada, sampul cadangan berisi judul dan penulis dengan warna genre | `buku`, `ukuran?` | `isbnGagal` |
+| [`BookCover`](src/components/BookCover.tsx) | Sampul dari Open Library; selama dimuat atau jika tidak ada, tampil sampul cadangan berisi judul dan penulis dengan warna genre | `buku`, `ukuran?` | `isbnGagal`, `isbnTermuat` |
 | [`BookMenu`](src/components/BookMenu.tsx) | Menu ⋯: pindah rak, lihat detail, hapus | `judulBuku`, `status`, `onUbahStatus`, `onDetail`, `onHapus` | `terbuka` |
 | [`BookDetail`](src/components/BookDetail.tsx) | Isi panel detail: status, progres atau rating, sinopsis, hapus | `buku`, 5 fungsi `on…` | `isianHalaman` |
 | [`BookForm`](src/components/BookForm.tsx) | Form terkontrol untuk menambah buku, dengan validasi (termasuk ISBN) | `daftarGenre`, `onSimpan`, `onBatal` | `isian`, `galat` |
@@ -196,7 +196,7 @@ Fungsi juga dikirim sebagai props. `BookMenu` tidak mengubah data sendiri, melai
 | `App` | `kataKunci`, `filterStatus`, `filterGenre`, `urutan` | Filter rak |
 | `BookForm` | `isian`, `galat` | Isi form dan pesan validasi |
 | `BookMenu` | `terbuka` | Menu ⋯ terbuka atau tertutup |
-| `BookCover` | `isbnGagal` | ISBN yang sampulnya gagal dimuat |
+| `BookCover` | `isbnGagal`, `isbnTermuat` | ISBN yang sampulnya gagal atau sudah selesai dimuat |
 | `BookDetail` | `isianHalaman` | Isian jumlah halaman |
 | `Toast` | `ditahan` | Toast tidak menutup sendiri selama disentuh atau difokus |
 
@@ -204,7 +204,7 @@ State selalu diperbarui tanpa mengubah array lama, misalnya `setDaftarBuku((lama
 
 ### Event handling
 
-`onClick` (tombol progres, menu ⋯, status, bintang, hapus, Urungkan, target, mode gelap), `onChange` (semua input dan select), `onSubmit` dengan `event.preventDefault()` di form, `onError` pada gambar sampul untuk beralih ke sampul cadangan, serta `onClose` dan tombol Esc pada panel dan menu.
+`onClick` (tombol progres, menu ⋯, status, bintang, hapus, Urungkan, target, mode gelap), `onChange` (semua input dan select), `onSubmit` dengan `event.preventDefault()` di form, `onLoad` dan `onError` pada gambar sampul untuk menampilkan sampul asli atau tetap memakai sampul cadangan, serta `onClose` dan tombol Esc pada panel dan menu.
 
 ## Peta ketentuan tugas
 
@@ -216,9 +216,9 @@ State selalu diperbarui tanpa mengubah array lama, misalnya `setDaftarBuku((lama
 | Komponen reusable | `BookCover` (3 ukuran), `ReadingProgress` (kartu dan panel detail), `RatingStars` (mode tampil dan mode ubah), `ShelfSection` (3 rak), `Drawer` (form dan detail), `EmptyState` (4 pesan berbeda) |
 | Components | [Pohon komponen](#pohon-komponen) |
 | Props | [`App.tsx`](src/App.tsx) → `ShelfSection` → `BookList` → [`BookCard`](src/components/BookCard.tsx) → `BookCover`, `BookMenu` |
-| State `useState` | [`App.tsx` baris 87–94](src/App.tsx#L87-L94), [`BookForm.tsx#L37`](src/components/BookForm.tsx#L37), [`BookMenu.tsx#L16`](src/components/BookMenu.tsx#L16), [`BookCover.tsx#L26`](src/components/BookCover.tsx#L26) |
-| Event handling | [`BookForm.tsx`](src/components/BookForm.tsx) (`onChange`, `onSubmit`), [`ReadingProgress.tsx`](src/components/ReadingProgress.tsx) dan [`BookMenu.tsx`](src/components/BookMenu.tsx) (`onClick`), [`BookCover.tsx`](src/components/BookCover.tsx) (`onError`) |
-| Conditional rendering | Sampul asli atau cadangan ([`BookCover.tsx#L29`](src/components/BookCover.tsx#L29)), progres untuk buku dibaca dan rating untuk buku selesai ([`BookDetail.tsx#L79`](src/components/BookDetail.tsx#L79), [`#L113`](src/components/BookDetail.tsx#L113)), menu ⋯ ([`BookMenu.tsx#L58`](src/components/BookMenu.tsx#L58)), rak kosong dan hasil kosong ([`App.tsx#L250`](src/App.tsx#L250), [`#L309`](src/App.tsx#L309)), toast ([`#L339`](src/App.tsx#L339)) |
+| State `useState` | [`App.tsx` baris 87–94](src/App.tsx#L87-L94), [`BookForm.tsx#L37`](src/components/BookForm.tsx#L37), [`BookMenu.tsx#L16`](src/components/BookMenu.tsx#L16), [`BookCover.tsx#L26-L27`](src/components/BookCover.tsx#L26-L27) |
+| Event handling | [`BookForm.tsx`](src/components/BookForm.tsx) (`onChange`, `onSubmit`), [`ReadingProgress.tsx`](src/components/ReadingProgress.tsx) dan [`BookMenu.tsx`](src/components/BookMenu.tsx) (`onClick`), [`BookCover.tsx`](src/components/BookCover.tsx) (`onLoad`, `onError`) |
+| Conditional rendering | Sampul asli atau cadangan ([`BookCover.tsx#L42`](src/components/BookCover.tsx#L42)), progres untuk buku dibaca dan rating untuk buku selesai ([`BookDetail.tsx#L79`](src/components/BookDetail.tsx#L79), [`#L113`](src/components/BookDetail.tsx#L113)), menu ⋯ ([`BookMenu.tsx#L58`](src/components/BookMenu.tsx#L58)), rak kosong dan hasil kosong ([`App.tsx#L250`](src/App.tsx#L250), [`#L309`](src/App.tsx#L309)), toast ([`#L339`](src/App.tsx#L339)) |
 | List rendering `map()` + `key` | [`BookList.tsx#L19`](src/components/BookList.tsx#L19) dan [`ReadingNow.tsx#L24`](src/components/ReadingNow.tsx#L24) (`key={buku.id}`), juga rak per status, chip filter, menu, dan opsi select |
 | Minimal 3 fitur interaktif | 10 fitur, lihat [Yang bisa dilakukan](#yang-bisa-dilakukan) |
 | Rapi dan responsif | Breakpoint 960, 760, dan 560 px di [`App.css`](src/App.css); di HP panel muncul dari bawah dan semua tombol minimal 44 px, lihat [screenshot HP](#tampilan) |
