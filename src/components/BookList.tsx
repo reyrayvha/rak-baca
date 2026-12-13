@@ -1,57 +1,31 @@
-import type { Buku, StatusBaca } from '../types'
+import type { Buku, StatusBaca, Tampilan } from '../types'
 import BookCard from './BookCard'
-import EmptyState from './EmptyState'
 
 interface BookListProps {
   daftarBuku: Buku[]
-  adaFilter: boolean
+  tampilan: Tampilan
+  idDisorot: string | null
+  onBuka: (id: string) => void
   onUbahStatus: (id: string, status: StatusBaca) => void
-  onUbahRating: (id: string, rating: number) => void
   onHapus: (id: string) => void
-  onResetFilter: () => void
-  onTambahBuku: () => void
 }
 
-/** Menampilkan kumpulan BookCard, atau pesan kosong bila tidak ada buku. */
-function BookList({
-  daftarBuku,
-  adaFilter,
-  onUbahStatus,
-  onUbahRating,
-  onHapus,
-  onResetFilter,
-  onTambahBuku,
-}: BookListProps) {
-  if (daftarBuku.length === 0) {
-    return adaFilter ? (
-      <EmptyState
-        judul="Tidak ada buku yang cocok"
-        pesan="Coba kata kunci lain atau ubah filter status dan genre."
-        labelAksi="Tampilkan semua buku"
-        onAksi={onResetFilter}
-      />
-    ) : (
-      <EmptyState
-        judul="Rak masih kosong"
-        pesan="Mulai dengan menambahkan buku yang sedang atau ingin kamu baca."
-        labelAksi="Tambah buku pertama"
-        onAksi={onTambahBuku}
-      />
-    )
-  }
-
+/** Menampilkan buku-buku satu rak sebagai deretan sampul atau daftar baris. */
+function BookList({ daftarBuku, tampilan, idDisorot, onBuka, onUbahStatus, onHapus }: BookListProps) {
   return (
-    <div className="daftar-buku">
+    <ul className={tampilan === 'grid' ? 'papan' : 'daftar'}>
       {daftarBuku.map((buku) => (
         <BookCard
           key={buku.id}
           buku={buku}
+          tampilan={tampilan}
+          disorot={buku.id === idDisorot}
+          onBuka={onBuka}
           onUbahStatus={onUbahStatus}
-          onUbahRating={onUbahRating}
           onHapus={onHapus}
         />
       ))}
-    </div>
+    </ul>
   )
 }
 

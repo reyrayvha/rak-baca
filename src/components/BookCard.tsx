@@ -1,120 +1,76 @@
-import { useState, type CSSProperties } from 'react'
-import { DAFTAR_STATUS, LABEL_STATUS_SINGKAT, WARNA_GENRE } from '../data/konstanta'
-import type { Buku, StatusBaca } from '../types'
+import type { Buku, StatusBaca, Tampilan } from '../types'
+import BookCover from './BookCover'
+import BookMenu from './BookMenu'
 import RatingStars from './RatingStars'
-import StatusBadge from './StatusBadge'
 
 interface BookCardProps {
   buku: Buku
+  tampilan: Tampilan
+  disorot?: boolean
+  onBuka: (id: string) => void
   onUbahStatus: (id: string, status: StatusBaca) => void
-  onUbahRating: (id: string, rating: number) => void
   onHapus: (id: string) => void
 }
 
-/** Ambil huruf depan dua kata pertama judul untuk sampul. */
-function inisialJudul(judul: string): string {
-  return judul
-    .split(/\s+/)
-    .filter((kata) => !['the', 'a', 'an'].includes(kata.toLowerCase()))
-    .slice(0, 2)
-    .map((kata) => kata[0])
-    .join('')
-    .toUpperCase()
-}
+/** Satu buku di rak. Mode grid: sampul berdiri di papan rak. Mode daftar: satu baris. */
+function BookCard({ buku, tampilan, disorot = false, onBuka, onUbahStatus, onHapus }: BookCardProps) {
+  const menu = (
+    <BookMenu
+      judulBuku={buku.judul}
+      status={buku.status}
+      onUbahStatus={(status) => onUbahStatus(buku.id, status)}
+      onDetail={() => onBuka(buku.id)}
+      onHapus={() => onHapus(buku.id)}
+    />
+  )
+  const kelasSorot = disorot ? ' baru-pindah' : ''
 
-/** Satu buku di rak, lengkap dengan aksi ubah status, rating, sinopsis, dan hapus. */
-function BookCard({ buku, onUbahStatus, onUbahRating, onHapus }: BookCardProps) {
-  const [sinopsisTerbuka, setSinopsisTerbuka] = useState(false)
-  const [konfirmasiHapus, setKonfirmasiHapus] = useState(false)
-
-  const gayaSampul = { '--warna-sampul': WARNA_GENRE[buku.genre] } as CSSProperties
+  if (tampilan === 'daftar') {
+    return (
+      <li className={`baris${kelasSorot}`}>
+        <button type="button" className="baris__buka" onClick={() => onBuka(buku.id)}>
+          <BookCover buku={buku} ukuran="kecil" />
+          <span className="baris__teks">
+            <span className="baris__judul">{buku.judul}</span>
+            <span className="baris__meta">
+              {buku.penulis}, {buku.tahun}
+            </span>
+          </span>
+        </button>
+        <span className="baris__genre">{buku.genre}</span>
+        <span className="baris__status">
+          {buku.status === 'selesai' && buku.rating > 0 ? (
+            <RatingStars nilai={buku.rating} />
+          ) : (
+            <span className="baris__meta">{buku.halaman ? `${buku.halaman} halaman` : 'Tebal belum diisi'}</span>
+          )}
+        </span>
+        {menu}
+      </li>
+    )
+  }
 
   return (
-    <article className={`kartu kartu--${buku.status}`}>
-      <div className="kartu__sampul" style={gayaSampul} aria-hidden="true">
-        <span>{inisialJudul(buku.judul)}</span>
+    <li className={`buku${kelasSorot}`}>
+      <div className="buku__berdiri">
+        <button
+          type="button"
+          className="buku__sampul"
+          onClick={() => onBuka(buku.id)}
+          aria-label={`Buka detail ${buku.judul}`}
+        >
+          <BookCover buku={buku} />
+        </button>
       </div>
-
-      <div className="kartu__isi">
-        <div className="kartu__atas">
-          <StatusBadge status={buku.status} />
-          <span className="kartu__genre">{buku.genre}</span>
+      <div className="buku__keterangan">
+        <div className="buku__teks">
+          <h3 className="buku__judul">{buku.judul}</h3>
+          <p className="buku__penulis">{buku.penulis}</p>
+          {buku.status === 'selesai' && buku.rating > 0 && <RatingStars nilai={buku.rating} />}
         </div>
-
-        <h3 className="kartu__judul">{buku.judul}</h3>
-        <p className="kartu__penulis">
-          {buku.penulis} · {buku.tahun}
-        </p>
-
-        {/* Rating hanya bisa diberikan untuk buku yang sudah selesai dibaca. */}
-        {buku.status === 'selesai' ? (
-          <RatingStars
-            nilai={buku.rating}
-            judulBuku={buku.judul}
-            onUbah={(rating) => onUbahRating(buku.id, rating)}
-          />
-        ) : (
-          <p className="kartu__catatan">
-            {buku.status === 'dibaca'
-              ? 'Selesaikan dulu untuk memberi rating.'
-              : 'Masih dalam daftar tunggu.'}
-          </p>
-        )}
-
-        {sinopsisTerbuka && (
-          <p className="kartu__sinopsis">{buku.sinopsis || 'Belum ada sinopsis untuk buku ini.'}</p>
-        )}
-
-        <div className="status-pilih" role="group" aria-label={`Ubah status ${buku.judul}`}>
-          {DAFTAR_STATUS.map((status) => (
-            <button
-              key={status}
-              type="button"
-              aria-pressed={buku.status === status}
-              className={buku.status === status ? 'aktif' : undefined}
-              onClick={() => onUbahStatus(buku.id, status)}
-            >
-              {LABEL_STATUS_SINGKAT[status]}
-            </button>
-          ))}
-        </div>
-
-        <div className="kartu__aksi">
-          <button
-            type="button"
-            className="tombol-teks"
-            aria-expanded={sinopsisTerbuka}
-            onClick={() => setSinopsisTerbuka((terbuka) => !terbuka)}
-          >
-            {sinopsisTerbuka ? 'Sembunyikan sinopsis' : 'Lihat sinopsis'}
-          </button>
-
-          {konfirmasiHapus ? (
-            <span className="konfirmasi">
-              Hapus buku ini?
-              <button
-                type="button"
-                className="tombol-teks tombol-teks--bahaya"
-                onClick={() => onHapus(buku.id)}
-              >
-                Ya, hapus
-              </button>
-              <button type="button" className="tombol-teks" onClick={() => setKonfirmasiHapus(false)}>
-                Batal
-              </button>
-            </span>
-          ) : (
-            <button
-              type="button"
-              className="tombol-teks tombol-teks--bahaya"
-              onClick={() => setKonfirmasiHapus(true)}
-            >
-              Hapus
-            </button>
-          )}
-        </div>
+        {menu}
       </div>
-    </article>
+    </li>
   )
 }
 

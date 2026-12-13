@@ -22,12 +22,6 @@ export const LABEL_URUTAN: Record<Urutan, string> = {
   rating: 'Rating tertinggi',
 }
 
-export const NAMA_RAK: Record<StatusBaca, string> = {
-  ingin: 'Ingin dibaca',
-  dibaca: 'Sedang dibaca',
-  selesai: 'Sudah selesai',
-}
-
 /** Warna kain sampul cadangan menurut genre (dipakai jika sampul asli tidak ada). */
 export const WARNA_GENRE: Record<Genre, string> = {
   Fiksi: '#9b3b4a',
