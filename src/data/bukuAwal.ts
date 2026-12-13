@@ -12,6 +12,9 @@ export const bukuAwal: Buku[] = [
     rating: 5,
     sinopsis:
       'Sepuluh anak dari keluarga sederhana di Belitung bersekolah di sebuah SD Muhammadiyah yang hampir ditutup, dan tetap gigih mengejar pendidikan.',
+    isbn: '9789793062792',
+    halaman: 534,
+    selesaiPada: '2026-03-14T08:00:00.000Z',
     ditambahkan: '2026-11-02T08:00:00.000Z',
   },
   {
@@ -24,6 +27,9 @@ export const bukuAwal: Buku[] = [
     rating: 0,
     sinopsis:
       'Minke, pemuda pribumi yang bersekolah di HBS pada masa Hindia Belanda, jatuh cinta pada Annelies dan berhadapan dengan ketidakadilan hukum kolonial.',
+    isbn: '9789799731234',
+    halaman: 535,
+    halamanDibaca: 212,
     ditambahkan: '2026-11-10T08:00:00.000Z',
   },
   {
@@ -36,6 +42,7 @@ export const bukuAwal: Buku[] = [
     rating: 4,
     sinopsis:
       'Pengantar filsafat Stoa untuk pembaca Indonesia: memisahkan hal yang bisa kita kendalikan dari yang tidak, supaya hidup lebih tenang.',
+    selesaiPada: '2026-06-02T08:00:00.000Z',
     ditambahkan: '2026-11-05T08:00:00.000Z',
   },
   {
@@ -48,6 +55,9 @@ export const bukuAwal: Buku[] = [
     rating: 0,
     sinopsis:
       'Prinsip menulis kode yang mudah dibaca dan dirawat: penamaan yang jelas, fungsi yang kecil, dan kebiasaan merapikan kode sedikit demi sedikit.',
+    isbn: '9780132350884',
+    halaman: 431,
+    halamanDibaca: 148,
     ditambahkan: '2026-11-20T08:00:00.000Z',
   },
   {
@@ -60,6 +70,7 @@ export const bukuAwal: Buku[] = [
     rating: 0,
     sinopsis:
       'Riwayat singkat umat manusia, dari revolusi kognitif dan revolusi pertanian sampai revolusi ilmiah.',
+    isbn: '9780062316097',
     ditambahkan: '2026-11-25T08:00:00.000Z',
   },
   {
@@ -72,6 +83,8 @@ export const bukuAwal: Buku[] = [
     rating: 0,
     sinopsis:
       'Biru Laut, aktivis mahasiswa yang dihilangkan menjelang 1998, dan keluarga yang terus menunggu kabarnya.',
+    isbn: '9786024246945',
+    halaman: 390,
     ditambahkan: '2026-12-01T08:00:00.000Z',
   },
   {
@@ -84,6 +97,9 @@ export const bukuAwal: Buku[] = [
     rating: 4,
     sinopsis:
       'Perubahan kecil yang dilakukan konsisten bisa berlipat menjadi hasil besar. Buku ini membahas cara membangun kebiasaan baik dan meninggalkan yang buruk.',
+    isbn: '9780735211292',
+    halaman: 320,
+    selesaiPada: '2026-01-20T08:00:00.000Z',
     ditambahkan: '2026-10-28T08:00:00.000Z',
   },
   {
@@ -96,6 +112,8 @@ export const bukuAwal: Buku[] = [
     rating: 0,
     sinopsis:
       'Kumpulan kebiasaan praktis bagi programmer, seperti prinsip DRY, menulis kode yang mudah diubah, dan terus belajar.',
+    isbn: '9780201616224',
+    halaman: 352,
     ditambahkan: '2026-12-08T08:00:00.000Z',
   },
 ]

@@ -19,7 +19,7 @@ const MENU: MenuItem[] = [
 
 function App() {
   // State utama: daftar buku (disimpan di localStorage).
-  const [daftarBuku, setDaftarBuku] = useLocalStorage<Buku[]>('rak-baca:buku', bukuAwal)
+  const [daftarBuku, setDaftarBuku] = useLocalStorage<Buku[]>('rak-baca:buku-v2', bukuAwal)
 
   // State tampilan: form tambah, pencarian, filter, dan urutan.
   const [formTerbuka, setFormTerbuka] = useState(false)
